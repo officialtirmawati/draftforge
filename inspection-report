@@ -1,0 +1,72 @@
+Style (Proofreading)
+  Identifies and highlights issues with writing style in your text. To view and update your current writing style settings, go to
+  Settings | Editor | Natural Languages | Grammar and Style.
+  Inspection ID: GrazieStyle
+
+  ./SUBMISSION-DRAFT.md:10     [STYLE_SUGGESTION] American English uses 'license'
+  ./README.md:27               [STYLE_SUGGESTION] Long sentences (40 words here) are harder to read, according to the research; consider splitting
+
+Unused global symbol (JavaScript and TypeScript | Unused symbols)
+  Reports an unused globally accessible public function, variable, class, or property.
+  Inspection ID: JSUnusedGlobalSymbols
+
+  ./src/draft.js:2      [WARNING] Unused constant ROLES
+  ./src/draft.js:3      [WARNING] Unused constant POOL
+  ./src/draft.js:11     [WARNING] Unused function fearlessUnavailable
+  ./src/draft.js:14     [WARNING] Unused function scorePick
+  ./src/draft.js:26     [WARNING] Unused function recommend
+  ./src/draft.js:34     [WARNING] Unused function macroReport
+  ./src/draft.js:47     [WARNING] Unused constant SAMPLE_MATCHES
+  ./index.html:13       [WARNING] Unused local variable team
+  ./index.html:13       [WARNING] Unused local variable opp
+  ./index.html:14       [WARNING] Unused constant played
+  ./index.html:16       [WARNING] Unused function chips
+
+Signature mismatch (JavaScript and TypeScript | General)
+  Reports a JavaScript call expression where the arguments do not match the signature of the referenced function, including the types of arguments and their number.
+  Also, reports if the overloading function doesn't match the overloaded one in terms of parameters and return types.
+  TypeScript code is ignored.
+  Inspection ID: JSCheckFunctionSignatures
+
+  ./test/draft.test.js:6     [WEAK WARNING] <html>Argument type <code><span style="">{&#32;role:&#32;</span><span style="color:#000080;">string&#32;</span><span style="">}</span></code> is not assignable to parameter type <pre><code><span style="">{<br></span><span style="">&#32;&#32;&#32;&#32;team?:&#32;[],<br></span><span style="">&#32;&#32;&#32;&#32;opponent?:&#32;[],<br></span><span style="">&#32;&#32;&#32;&#32;seriesPicks?:&#32;[],<br></span><span style="">&#32;&#32;&#32;&#32;role?:&#32;</span><span style="color:#000080;">null<br></span><span style="">}</span></code></pre><br/>&nbsp;&nbsp;Type <code><span style="color:#000080;">string</span></code> is not assignable to type <code><span style="color:#000080;">null</span></code></html>
+
+Unresolved reference (JavaScript and TypeScript | General)
+  Reports an unresolved reference in JavaScript code.
+  Inspection ID: JSUnresolvedReference
+
+  ./test/draft.test.js:8     [WEAK WARNING] Unresolved variable score
+  ./test/draft.test.js:8     [WEAK WARNING] Unresolved variable score
+  ./test/draft.test.js:8     [WEAK WARNING] Unresolved variable reasons
+
+Unused import (JavaScript and TypeScript | Imports and dependencies)
+  Reports a redundant import statement.
+  This is usually the case if the imported symbols are not used in the source file.
+  To avoid side-effects, consider using bare import import 'packageName' instead of the regular one.
+  Inspection ID: ES6UnusedImports
+
+  ./test/draft.test.js:2     [WARNING] Unused import specifier fearlessUnavailable
+
+Grammar (Proofreading)
+  Reports grammar mistakes in your text. You can configure the inspection in
+  Settings | Editor | Natural Languages | Grammar and Style.
+  Inspection ID: GrazieInspection
+
+  ./SUBMISSION-DRAFT.md:24     [GRAMMAR_ERROR] Make sure that the adjective 'transparent' is correct. Possibly, it should be an adverb (typically ~ly) that modifies 'weighted'. Possibly, it should be the first word in a compound adjective (hyphenated adjective). Possibly, it is correct.
+  ./SUBMISSION-DRAFT.md:24     [GRAMMAR_ERROR] This is normally spelled as one word.
+  ./README.md:19               [GRAMMAR_ERROR] You should probably use 'work'.
+  ./README.md:23               [GRAMMAR_ERROR] Make sure that the adjective 'transparent' is correct. Possibly, it should be an adverb (typically ~ly) that modifies 'weighted'. Possibly, it should be the first word in a compound adjective (hyphenated adjective). Possibly, it is correct.
+  ./README.md:23               [GRAMMAR_ERROR] This is normally spelled as one word.
+
+Unused selector (CSS)
+  Reports a CSS class or an element IDs that appears in selectors but is not used in HTML.
+  Note that complete inspection results are available only when running it via Code | Inspect Code or
+  Code | Analyze Code | Run Inspection by Name.
+  Due to performance reasons, style sheet files are not inspected on the fly.
+  Inspection ID: CssUnusedSymbol
+
+  ./index.html:3     [WARNING] Selector sub is never used
+  ./index.html:3     [WARNING] Selector grid is never used
+  ./index.html:3     [WARNING] Selector card is never used
+  ./index.html:3     [WARNING] Selector score is never used
+  ./index.html:3     [WARNING] Selector tag is never used
+

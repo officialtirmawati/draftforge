@@ -1,0 +1,11 @@
+import assert from "node:assert";
+import {POOL,recommend,macroReport,SAMPLE_MATCHES,fearlessUnavailable} from "../src/draft.js";
+let pass=0; const t=(n,f)=>{f();pass++;console.log("PASS",n)};
+t("pool covers all roles",()=>{for(const r of ["Top","Jungle","Mid","ADC","Support"])assert(POOL.filter(c=>c.role===r).length>=3)});
+t("fearless excludes played",()=>{const r=recommend({seriesPicks:[["Aegis","Ember"]]});assert(!r.some(c=>["Aegis","Ember"].includes(c.name)))});
+t("role filter",()=>{assert(recommend({role:"Mid"}).every(c=>c.role==="Mid"))});
+t("filled role excluded",()=>{const team=[POOL.find(c=>c.name==="Oracle")];assert(!recommend({team}).some(c=>c.role==="Mid"))});
+t("recommendations sorted with reasons",()=>{const r=recommend({});assert(r[0].score>=r[1].score&&r[0].reasons.length)});
+t("macro report rates",()=>{const m=macroReport(SAMPLE_MATCHES);assert.equal(m.games,5);assert.equal(m.firstDragonRate,80);assert(m.notes.length)});
+t("empty macro safe",()=>{assert.equal(macroReport([]).games,0)});
+console.log(`${pass}/7 PASS`);

@@ -1,0 +1,1 @@
+{"name":"draftforge","scripts":{"start":"python3 -m http.server 4173","test":"node test/draft.test.js"},"type":"module","version":"0.1.0"}

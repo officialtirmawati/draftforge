@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DraftForge — Macro Scouting & Fearless Draft Organizer</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e8eefc;margin:0;padding:24px}h1{margin:0}.sub{color:#9fb3d9}section{background:#131e33;border-radius:14px;padding:16px;margin:16px 0}button,select{background:#1d2c4d;color:#fff;border:1px solid #35507f;border-radius:8px;padding:8px 12px;margin:4px;cursor:pointer}button:hover{background:#2a4070}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#0f1930;border-radius:10px;padding:12px}.score{font-size:28px;color:#6ee7a8}.tag{color:#93c5fd;font-size:13px}li{margin:4px 0}</style></head>
+<body><h1>⚒️ DraftForge</h1><p class="sub">Category 2 (LoL): Macro Scouting &amp; Draft Management — Fearless Draft organizer with explainable pick recommendations. Original fictional champion pool; no Riot assets.</p>
+<section><h2>1. Series state (Fearless)</h2><p>Champions already played in earlier games are automatically unavailable.</p>
+<label>Played in Game 1: <select id="played" multiple size="5"></select></label>
+<h3>Your team so far</h3><div id="team"></div><h3>Opponent so far</h3><div id="opp"></div>
+<button id="reset">Reset draft</button></section>
+<section><h2>2. Recommended next picks</h2><div id="recs" class="grid"></div></section>
+<section><h2>3. Opponent macro scouting</h2><div id="macro"></div></section>
+<script type="module">
+import {POOL,recommend,macroReport,SAMPLE_MATCHES} from "./src/draft.js";
+let team=[],opp=[];
+const played=document.querySelector("#played");
+played.innerHTML=POOL.map(c=>`<option>${c.name}</option>`).join("");
+function chips(el,arr,side){el.innerHTML=arr.map(c=>`<button data-side="${side}" data-name="${c.name}">${c.role}: ${c.name} ✕</button>`).join("")||"<span class=sub>none yet</span>"}
+function render(){
+ chips(document.querySelector("#team"),team,"team");chips(document.querySelector("#opp"),opp,"opp");
+ const series=[[...played.selectedOptions].map(o=>o.value)];
+ const recs=recommend({team,opponent:opp,seriesPicks:series}).slice(0,6);
+ document.querySelector("#recs").innerHTML=recs.map(c=>`<div class=card><div class=score>${c.score}</div><b>${c.name}</b> <span class=tag>${c.role} · ${c.style}</span><ul>${c.reasons.map(r=>`<li>${r}</li>`).join("")}</ul><button data-add="${c.name}">Pick for us</button><button data-opp="${c.name}">Opponent picked</button></div>`).join("")||"Draft complete.";
+ const m=macroReport(SAMPLE_MATCHES);
+ document.querySelector("#macro").innerHTML=`<p>Sample: ${m.games} games · win ${m.winRate}% · first dragon ${m.firstDragonRate}% · first Baron ${m.firstBaronRate}% · avg gold@15 ${m.avgGold15}</p><ul>${m.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`;
+}
+document.body.addEventListener("click",e=>{
+ const add=e.target.dataset.add,op=e.target.dataset.opp,side=e.target.dataset.side;
+ if(add)team.push(POOL.find(c=>c.name===add));
+ if(op)opp.push(POOL.find(c=>c.name===op));
+ if(side==="team")team=team.filter(c=>c.name!==e.target.dataset.name);
+ if(side==="opp")opp=opp.filter(c=>c.name!==e.target.dataset.name);
+ if(e.target.id==="reset"){team=[];opp=[]}
+ render();
+});
+played.addEventListener("change",render);render();
+</script></body></html>
